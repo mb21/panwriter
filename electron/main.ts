@@ -404,6 +404,10 @@ const setMenu = async (aWindowIsOpen=true, useRecentFilesCache=false) => {
         }
       , {type: 'separator'}
       , {role: 'toggledevtools' as Electron.MenuItemConstructorOptions['role']}
+      , { label: 'Toggle Statistics Bar'
+        , click: () => windowSendCommand('toggleStatistics')
+        , enabled: aWindowIsOpen
+        }
       , {type: 'separator'}
       , {role: 'resetzoom' as Electron.MenuItemConstructorOptions['role']}
       , {role: 'zoomin'    as Electron.MenuItemConstructorOptions['role']}

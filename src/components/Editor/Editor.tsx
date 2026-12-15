@@ -9,27 +9,48 @@ import 'codemirror/mode/yaml/yaml'
 import 'codemirror/mode/yaml-frontmatter/yaml-frontmatter'
 import 'codemirror/addon/edit/continuelist'
 import { Controlled as CodeMirror } from 'react-codemirror2'
+import { useCallback, useEffect, useRef } from 'react'
 
 import { AppState } from '../../appState/AppState'
 import { Action }   from '../../appState/Action'
 import { registerScrollEditor, scrollPreview } from '../../renderPreview/scrolling'
+import { TextRange } from '../../statistics/textStatistics'
 
 import './Editor.css'
 
 interface Props {
   state: AppState;
   dispatch: React.Dispatch<Action>;
+  onSelectionChange?: (markdown: string, ranges: TextRange[]) => void;
 }
 
 export const Editor = (props: Props) => {
-  const { state, dispatch } = props
+  const { state, dispatch, onSelectionChange } = props
+  const editorRef = useRef<CMEditor>()
+  const publishSelection = useCallback((editor: CMEditor) => {
+    if (!onSelectionChange) return
+    const ranges = editor.listSelections().map(({ anchor, head }) => ({
+      from: editor.indexFromPos(anchor), to: editor.indexFromPos(head)
+    })).filter(range => range.from !== range.to)
+    onSelectionChange(ranges.length ? editor.getValue() : '', ranges)
+  }, [onSelectionChange])
+  useEffect(() => {
+    if (editorRef.current) publishSelection(editorRef.current)
+  }, [state.doc.md, publishSelection])
+  useEffect(() => {
+    editorRef.current?.refresh()
+  }, [state.split, state.metaEditorOpen, onSelectionChange])
   return (
     <CodeMirror
       onBeforeChange={ (_ed, _diff, md) =>
         dispatch({ type: 'setMdAndRender', md })
       }
       onScroll={scrollPreview}
-      editorDidMount={onEditorDidMount}
+      onCursorActivity={publishSelection}
+      editorDidMount={editor => {
+        editorRef.current = editor
+        onEditorDidMount(editor)
+      }}
       value={state.doc.md}
       autoCursor={true}
       options={codeMirrorOptions}
