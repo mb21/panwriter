@@ -404,7 +404,7 @@ const setMenu = async (aWindowIsOpen=true, useRecentFilesCache=false) => {
         }
       , {type: 'separator'}
       , {role: 'toggledevtools' as Electron.MenuItemConstructorOptions['role']}
-      , { label: 'Toggle Statistics Bar'
+      , { label: 'Toggle Status Bar'
         , click: () => windowSendCommand('toggleStatistics')
         , enabled: aWindowIsOpen
         }

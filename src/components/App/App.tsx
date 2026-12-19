@@ -10,6 +10,7 @@ import { Toolbar }      from '../Toolbar/Toolbar'
 import { IpcApi } from '../../../electron/preload'
 import { renderPreview } from '../../renderPreview/renderPreview'
 import { StatisticsBar } from '../StatisticsBar/StatisticsBar'
+import { loadStatisticsVisibility, saveStatisticsVisibility } from '../StatisticsBar/visibility'
 import { TextRange } from '../../statistics/textStatistics'
 
 // eslint-disable-next-line import/no-webpack-loader-syntax
@@ -25,7 +26,7 @@ declare global {
 
 export const App = () => {
   const [state, dispatch] = useReducer(appStateReducer, initialState)
-  const [statisticsOpen, setStatisticsOpen] = useState(true)
+  const [statisticsOpen, setStatisticsOpen] = useState(loadStatisticsVisibility)
   // CodeMirror offsets use LF even when a newly opened file retains CRLF.
   const statisticsMarkdown = useMemo(() => state.doc.md.replace(/\r\n?/g, '\n'), [state.doc.md])
   const [selection, setSelection] = useState<{ markdown: string; ranges: TextRange[] }>()
@@ -39,6 +40,8 @@ export const App = () => {
   window.ipcApi?.setStateAndDispatch(state, dispatch)
 
   useEffect(() => window.ipcApi?.on.toggleStatistics(() => setStatisticsOpen(open => !open)), [])
+
+  useEffect(() => saveStatisticsVisibility(statisticsOpen), [statisticsOpen])
 
   useEffect(() => {
     if (state.split !== 'onlyEditor') {

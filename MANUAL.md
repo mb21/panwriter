@@ -6,8 +6,11 @@ title: PanWriter Manual
 
 The compact statistics bar shows live document word and character counts, plus
 counts for selected text. Multiple selections are combined without counting
-overlapping source ranges twice. Use `View → Toggle Statistics Bar` to hide or
-show it in the current window. Visibility is not saved between app launches.
+overlapping source ranges twice. Use `View → Toggle Status Bar` to hide or
+show it in the current window. The choice is saved locally and restored for new
+windows and app launches. Existing windows keep their current visibility until
+toggled; the last saved choice is used for new windows. If local storage is
+unavailable, the bar defaults to visible and can still be toggled.
 Hover over either count (or focus it with a screen reader) for characters without
 whitespace, sentences, and paragraphs. Selection counts disappear when the
 selection collapses or the editor is hidden.
