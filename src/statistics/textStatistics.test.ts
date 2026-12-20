@@ -173,3 +173,11 @@ test.each([
   }
   expect(getSelectionStatistics(document, [{ from: 0, to: md.length }], md.length)).toEqual(document.statistics)
 })
+
+test('opening horizontal rule and malformed metadata do not swallow prose selections', () => {
+  const markdown = '---\n\n## title: "Test" author: "Test"\n\n# Heading\n\nThe southern extremity of Patagonia.\n\n---\n\nMore prose.'
+  const document = analyzeDocument(markdown)
+  const from = markdown.indexOf('The southern')
+  expect(document.blocks.some(block => block.text.includes('The southern'))).toBe(true)
+  expect(getSelectionStatistics(document, [{ from, to: from + 12 }], markdown.length).words).toBe(2)
+})

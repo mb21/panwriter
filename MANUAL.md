@@ -65,7 +65,7 @@ Run `npm test -- --watchAll=false --runInBand`, `npm run lint`,
 Existing React/CodeMirror and React Scripts/TypeScript peer conflicts require
 `npm ci --legacy-peer-deps`; dependency versions remain unchanged.
 
-Development verification on Linux used Node 24.12.0: 38 unit/component tests,
+Development verification on Linux used Node 24.12.0: 43 unit/component tests,
 renderer/Electron TypeScript and ESLint, and a minified production build passed.
 A real Electron/CodeMirror smoke check covered live counts, overlapping and
 multiple selections, unchanged source/dirty state, the View menu toggle, CRLF
@@ -73,7 +73,9 @@ selection offsets, preview-only mode, and light/dark/narrow layouts. A 106,250-c
 149 ms for document analysis and 11 ms for 50 selection ranges; timings depend
 on the machine and document. Production checks use `GENERATE_SOURCEMAP=false`
 to avoid existing missing-source-map warnings in markdown-it-gridtables without
-changing dependency versions. Native macOS and Windows checks remain outstanding.
+changing dependency versions. The contributor reported successful installer and
+feature testing on macOS and Windows 11 using fork builds containing statistics
+and the separately proposed readability feature.
 
 ## Export preview to PDF
 
