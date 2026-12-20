@@ -1,0 +1,32 @@
+.statisticsbar {
+  position: fixed;
+  bottom: 0;
+  height: 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 12px;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-top: 1px solid var(--separator-color);
+  background: var(--overlay-background-color);
+  color: var(--filename-font-color);
+  font: 12px var(--system-font);
+  -webkit-app-region: no-drag;
+}
+
+.statisticsbar > span:focus-visible {
+  outline: 1px solid var(--font-color);
+  outline-offset: 2px;
+}
+
+.app.withstatistics,
+.withstatistics div.CodeMirror,
+.withstatistics .metaeditor {
+  height: calc(100vh - 24px);
+}
+
+.withstatistics .CodeMirror-dialog {
+  bottom: 24px;
+}

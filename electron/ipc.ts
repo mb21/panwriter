@@ -54,6 +54,7 @@ export const sendPlatform = (win: BrowserWindow) => {
 export type Command = 'printFile'
   | 'find' | 'findNext' | 'findPrevious'
   | 'addBold' | 'addItalic' | 'addStrikethrough'
+  | 'toggleStatistics'
 
 export const sendCommand = (win: BrowserWindow, cmd: Command) => {
   win.webContents.send(cmd)
